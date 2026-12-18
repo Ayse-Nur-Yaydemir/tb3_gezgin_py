@@ -1,48 +1,63 @@
-<div align="center">
+\<div align="center">
 
 # 🤖 Haritada Beş Noktaya Gezinme
 
 ### ROS 2 Humble | TurtleBot3 | Nav2 | Python
 
+\<img src="pictures/robot.png" width="300" alt="TurtleBot3 Robotu">
+
 **`tb3_gezgin_py`**
 
-TurtleBot3 robotunun SLAM ile oluşturulan harita üzerinde belirlenen beş farklı hedef noktaya sırasıyla otonom olarak ulaşmasını sağlayan ROS 2 projesi.
+*TurtleBot3 robotunun SLAM ile oluşturulan harita üzerinde belirlenen beş farklı hedef noktaya sırasıyla otonom olarak ulaşmasını sağlayan ROS 2 projesi.*
 
-</div>
+\<br>
+
+
+
+\
+
+
+\</div>
 
 ---
 
 ## 📌 Proje Hakkında
 
-Bu proje kapsamında TurtleBot3 robotunun `turtlebot3_world` simülasyon ortamındaki haritası SLAM kullanılarak oluşturulmuştur. Elde edilen harita `map.pgm` ve `map.yaml` dosyaları olarak kaydedilmiştir.
+Bu proje kapsamında TurtleBot3 robotunun `turtlebot3_world` simülasyon ortamındaki haritası SLAM (Simultaneous Localization and Mapping) kullanılarak oluşturulmuştur.
 
-Oluşturulan harita üzerinde robotun beş farklı noktaya sırasıyla gitmesini sağlamak amacıyla `tb3_gezgin_py` isimli bir ROS 2 Python paketi geliştirilmiştir.
+Oluşturulan harita `map.pgm` ve `map.yaml` dosyaları olarak kaydedilmiştir.
 
-Robotun hedef noktaları bir parametre dosyasından okunmakta ve gezinme işlemleri `nav2_simple_commander` kullanılarak gerçekleştirilmektedir.
+Harita üzerinde robotun belirlenen beş farklı hedef noktaya sırasıyla otonom olarak ulaşmasını sağlamak amacıyla `tb3_gezgin_py` isimli ROS 2 Python paketi geliştirilmiştir.
+
+Robotun ziyaret edeceği hedef noktalar YAML parametre dosyasından okunmaktadır. Navigasyon işlemleri ise `nav2_simple_commander` kütüphanesi kullanılarak gerçekleştirilmektedir.
+
+Projenin temel amacı, TurtleBot3 robotunun oluşturulan harita üzerinde birden fazla hedef noktaya otonom şekilde ulaşmasını sağlamaktır.
 
 ## 🎯 Projenin Amaçları
 
 - SLAM kullanarak TurtleBot3 simülasyon ortamının haritasını oluşturmak.
-- Haritayı `map.pgm` ve `map.yaml` dosyaları olarak kaydetmek.
-- `tb3_gezgin_py` ROS 2 Python paketini oluşturmak.
+- Oluşturulan haritayı `map.pgm` ve `map.yaml` dosyaları olarak kaydetmek.
+- ROS 2 Python paketi geliştirmek.
 - `rclpy` ve `nav2_simple_commander` kütüphanelerini kullanmak.
-- Robotun beş farklı hedef noktaya sırasıyla gitmesini sağlamak.
-- Hedef noktaları parametre dosyasından okumak.
-- Her hedefe ulaşma sonucunu terminal ekranına yazdırmak.
+- Robotun beş farklı hedef noktaya sırasıyla ulaşmasını sağlamak.
+- Hedef noktaları YAML parametre dosyasından okumak.
+- Navigasyon işlemlerinin sonuçlarını terminal üzerinden takip etmek.
 
 ## 🛠️ Kullanılan Teknolojiler
 
-| Teknoloji | Açıklama |
-|---|---|
-| Ubuntu 22.04 | İşletim sistemi |
-| ROS 2 Humble | Robotik yazılım altyapısı |
-| Python | Programlama dili |
-| TurtleBot3 | Mobil robot simülasyonu |
-| SLAM | Haritalandırma |
-| Nav2 | Otonom navigasyon |
-| rclpy | ROS 2 Python kütüphanesi |
-| nav2_simple_commander | Robot navigasyon kontrolü |
-| YAML | Parametre yönetimi |
+| Teknoloji             | Kullanım Amacı                      |
+| --------------------- | ----------------------------------- |
+| Ubuntu 22.04          | İşletim sistemi                     |
+| ROS 2 Humble          | Robotik yazılım altyapısı           |
+| Python                | Programlama dili                    |
+| TurtleBot3            | Mobil robot simülasyonu             |
+| Gazebo                | Simülasyon ortamı                   |
+| SLAM                  | Haritalandırma                      |
+| Nav2                  | Otonom navigasyon                   |
+| RViz2                 | Harita ve robot görselleştirme      |
+| rclpy                 | ROS 2 Python istemci kütüphanesi    |
+| nav2_simple_commander | Navigasyon kontrolü                 |
+| YAML                  | Hedef noktaların parametre yönetimi |
 
 ## 📁 Proje Klasör Yapısı
 
@@ -67,84 +82,138 @@ ros2_ws/
         ├── setup.py
         ├── setup.cfg
         └── README.md
+```
 
 ## 🗺️ 1. Haritanın Oluşturulması
 
-İlk aşamada TurtleBot3 simülasyon ortamı başlatılarak SLAM yardımıyla ortamın haritası çıkarılmıştır.
+Projenin ilk aşamasında TurtleBot3 simülasyon ortamı başlatılmış ve SLAM kullanılarak ortamın haritası oluşturulmuştur.
 
-Oluşturulan harita `map` adıyla kaydedilerek aşağıdaki dosyalar elde edilmiştir:
+Robotun simülasyon ortamında hareket etmesiyle çevrenin haritası çıkarılmış ve oluşturulan harita `map` adıyla kaydedilmiştir.
 
-- `map.pgm`
-- `map.yaml`
+Haritalandırma sonucunda aşağıdaki dosyalar elde edilmiştir:
 
-Harita dosyaları proje klasörüne eklenmiştir.
+- **map.pgm:** Oluşturulan harita görüntüsü.
+- **map.yaml:** Haritanın çözünürlük, başlangıç konumu ve görüntü dosyası gibi bilgilerini içeren yapılandırma dosyası.
+
+Bu dosyalar navigasyon aşamasında kullanılmak üzere proje klasörüne eklenmiştir.
 
 ## 📦 2. ROS 2 Paketinin Oluşturulması
 
-Harita oluşturma işleminin ardından `tb3_gezgin_py` isimli ROS 2 Python paketi hazırlanmıştır.
+Haritalandırma işleminin ardından `tb3_gezgin_py` isimli ROS 2 Python paketi oluşturulmuştur.
 
-Paket içerisinde robotun hedef noktalar arasında otonom olarak hareket etmesini sağlayan gezinme uygulaması geliştirilmiştir.
+Paket içerisinde robotun belirlenen hedef noktalar arasında otonom hareket etmesini sağlayan gezinme uygulaması geliştirilmiştir.
 
-## 📍 3. Beş Noktaya Gezinme
+Uygulamada kullanılan temel kütüphaneler:
+
+- `rclpy`
+- `nav2_simple_commander`
+
+Navigasyon işlemleri Nav2 altyapısı üzerinden yürütülmektedir.
+
+## 📍 3. Beş Noktaya Otonom Gezinme
 
 Robotun ziyaret edeceği beş farklı hedef nokta parametre dosyasında tanımlanmıştır.
 
-Uygulama çalıştırıldığında:
+Uygulamanın çalışma mantığı aşağıdaki adımlardan oluşmaktadır:
 
-1. Parametre dosyasındaki hedef noktalar okunur.
-2. İlk hedef noktası navigasyon sistemine gönderilir.
-3. Robot hedefe doğru hareket eder.
-4. Hedefe ulaşma sonucu kontrol edilir.
-5. Aynı işlem diğer dört hedef için sırasıyla tekrarlanır.
+1. Navigasyon sistemi başlatılır.
+2. Parametre dosyasındaki beş hedef noktası okunur.
+3. İlk hedef noktası navigasyon sistemine gönderilir.
+4. Robot belirlenen hedefe doğru hareket eder.
+5. Hedefe ulaşma durumu kontrol edilir.
+6. Sonraki hedef noktası sisteme gönderilir.
+7. Beş hedefin tamamı için aynı işlem sırasıyla tekrarlanır.
 
-Bu sayede robot, belirlenen beş noktayı sırasıyla ziyaret eder.
+Bu işlem sonucunda TurtleBot3 robotu, belirlenen beş farklı noktayı sırasıyla ziyaret eder.
 
 ## 🖥️ 4. Proje Ekran Görüntüleri
 
-Projenin gerçekleştirilmesi sırasında alınan ekran görüntüleri `pictures/` klasöründe bulunmaktadır.
+Projenin geliştirilmesi ve çalıştırılması sırasında alınan ekran görüntüleri `pictures/` klasöründe bulunmaktadır.
 
-### Robotun Harita Üzerindeki Hareketi
+### 🤖 TurtleBot3 Robotu
 
-<p align="center">
-  <img src="tb3_gezgin_py/pictures/hareket.png" width="85%" alt="Robotun harita üzerindeki hareketi">
-</p>
+Robotun simülasyon ortamındaki görünümü:
 
-### İkinci Hareket Görüntüsü
+\<div align="center"> \<img src="pictures/robot.png" width="55%" alt="TurtleBot3 robot görünümü"> \</div>
 
-<p align="center">
-  <img src="tb3_gezgin_py/pictures/hareket2.png" width="85%" alt="Robotun ikinci hareket görüntüsü">
-</p>
+### 🗺️ Robotun Harita Üzerindeki Hareketi
 
-### TurtleBot3 Robotu
+Robotun oluşturulan harita üzerinde hedef noktaya doğru gerçekleştirdiği navigasyon:
 
-<p align="center">
-  <img src="tb3_gezgin_py/pictures/robot.png" width="45%" alt="TurtleBot3 robotu">
-</p>
+\<div align="center"> \<img src="pictures/hareket.png" width="90%" alt="Robotun harita üzerindeki ilk hareketi"> \</div>
 
-### Terminal Çıktısı
+### 📍 İkinci Hareket Görüntüsü
 
-<p align="center">
-  <img src="tb3_gezgin_py/pictures/terminal.png" width="85%" alt="Terminal çıktısı">
-</p>
+Robotun harita üzerindeki gezinme sürecinden başka bir görüntü:
+
+\<div align="center"> \<img src="pictures/hareket2.png" width="90%" alt="Robotun harita üzerindeki ikinci hareketi"> \</div>
+
+### 💻 Terminal Çıktısı
+
+Navigasyon uygulamasının çalıştırılması ve hedef noktaların ulaşım sonuçlarına ait terminal görüntüsü:
+
+\<div align="center">
+\<img src="pictures/terminal.png" width="90%" alt="Beş hedef noktanın terminal çıktısı">
+\</div>
 
 ## ⭐ 5. Bonus Özelliği
 
-Ödevin bonus kısmı kapsamında robotun her hedef noktaya ulaşma sonucu terminal ekranına yazdırılmaktadır.
+Ödevin bonus kısmı kapsamında her hedef noktaya ulaşma durumu terminal ekranına yazdırılmaktadır.
 
-Böylece beş farklı hedef için gezinme işleminin sonuçları takip edilebilmektedir.
+Böylece robotun beş farklı hedef için gerçekleştirdiği navigasyon işlemleri takip edilebilmektedir.
 
-## 📤 Teslim İçeriği
+Bu özellik sayesinde:
 
-- `tb3_gezgin_py` ROS 2 paketi
-- `map.pgm` ve `map.yaml` harita dosyaları
-- Komutları içeren `README.md`
-- RViz2 ekran görüntüsü
-- GitHub depo bağlantısı
+- Hedef noktalar arasındaki gezinme süreci izlenebilir.
+- Her hedefin ulaşım sonucu görüntülenebilir.
+- Navigasyon işleminin başarılı veya başarısız olduğu takip edilebilir.
+
+## 🚀 6. Projenin Çalıştırılması
+
+Öncelikle ROS 2 çalışma ortamı etkinleştirilir:
+
+```bash
+source /opt/ros/humble/setup.bash
+```
+
+Çalışma alanına geçilir:
+
+```bash
+cd ~/ros2_ws
+```
+
+Paketler derlenir:
+
+```bash
+colcon build --packages-select tb3_gezgin_py
+```
+
+Derleme sonrasında çalışma alanı etkinleştirilir:
+
+```bash
+source install/setup.bash
+```
+
+> **Not:** TurtleBot3 simülasyonu, harita, Nav2 ve gerekli parametre dosyaları önceden hazırlanmış olmalıdır. Gezinme uygulamasını başlatmak için pakette tanımlanan çalıştırılabilir dosya kullanılmalıdır.
+
+## 📤 7. Teslim İçeriği
+
+Proje kapsamında aşağıdaki dosyalar ve çıktılar hazırlanmıştır:
+
+- `tb3_gezgin_py` ROS 2 Python paketi
+- `map.pgm` harita dosyası
+- `map.yaml` harita yapılandırma dosyası
+- Proje açıklamalarını içeren `README.md`
+- Robotun hareketini gösteren ekran görüntüleri
+- Terminal çıktı görüntüsü
+- TurtleBot3 robot görüntüsü
 
 ---
 
-<div align="center">
+\<div align="center">
 
-**ROS 2 Humble ile Otonom Robot Gezinmesi**
+### 🤖 ROS 2 Humble ile Otonom Robot Gezinmesi
 
-</div>
+**TurtleBot3 | SLAM | Nav2 | Python**
+
+\</div>
