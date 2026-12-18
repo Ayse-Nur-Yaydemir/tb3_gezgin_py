@@ -1,124 +1,151 @@
-Haritada Beş Noktaya Gezinme (tb3_gezgin_py)
+<div align="center">
 
-Bu proje, ROS 2 üzerinde TurtleBot3 robotunun harita üzerinde belirlenen beş farklı hedef noktaya sırayla gitmesini sağlar. Robotun konumlandırılması ve hedeflere otonom olarak ulaşması için rclpy ve nav2_simple_commander kullanılır.
-Projenin Amacı
+# 🤖 Haritada Beş Noktaya Gezinme
 
-    turtlebot3_world ortamının haritasını SLAM kullanarak çıkarmak.
-    Oluşturulan haritayı map.pgm ve map.yaml dosyaları olarak kaydetmek.
-    tb3_gezgin_py adlı ROS 2 Python paketini oluşturmak.
-    Beş hedef noktasını bir parametre dosyasından okumak.
-    Robotu bu noktalara sırayla göndermek.
-    Her hedefe ulaşıldığında sonucu terminale yazdırmak.
+### ROS 2 Humble | TurtleBot3 | Nav2 | Python
 
-Kullanılan Teknolojiler
+**`tb3_gezgin_py`**
 
-    Ubuntu 22.04
-    ROS 2 Humble
-    Python
-    rclpy
-    nav2_simple_commander
-    TurtleBot3
-    SLAM Toolbox
-    Nav2
+TurtleBot3 robotunun SLAM ile oluşturulan harita üzerinde belirlenen beş farklı hedef noktaya sırasıyla otonom olarak ulaşmasını sağlayan ROS 2 projesi.
 
-Proje Dosya Yapısı
-tb3_gezgin_py/
-├── tb3_gezgin_py/
-│   ├── __init__.py
-│   └── gezgin.py
-├── config/
-│   └── noktalar.yaml
-├── pictures/
-│   ├── hareket.png
-│   ├── hareket2.png
-│   ├── robot.png
-│   └── terminal.png
-├── map.pgm
-├── map.yaml
-├── package.xml
-├── setup.py
-├── setup.cfg
-└── README.md
+</div>
 
-    Dosya ve klasya adları kendi paketinizde farklıysa bu bölümü mevcut yapınıza göre güncelleyin. map.pgm ve map.yaml dosyaları paket içerisinde teslim edilmelidir.
+---
 
-1. Haritanın Oluşturulması
+## 📌 Proje Hakkında
 
-Öncelikle TurtleBot3 modelini belirleyin ve simülasyon ortamını başlatın:
-export TURTLEBOT3_MODEL=burger
-ros2 launch turtlebot3_gazebo turtlebot3_world.launch.py
+Bu proje kapsamında TurtleBot3 robotunun `turtlebot3_world` simülasyon ortamındaki haritası SLAM kullanılarak oluşturulmuştur. Elde edilen harita `map.pgm` ve `map.yaml` dosyaları olarak kaydedilmiştir.
 
-Yeni bir terminal açarak SLAM Toolbox'ı çalıştırın:
-ros2 launch slam_toolbox online_async_launch.py use_sim_time:=True
+Oluşturulan harita üzerinde robotun beş farklı noktaya sırasıyla gitmesini sağlamak amacıyla `tb3_gezgin_py` isimli bir ROS 2 Python paketi geliştirilmiştir.
 
-Robotu klavye teleop aracıyla ortamda gezdirerek haritanın oluşturulmasını sağlayın. Harita tamamlandığında başka bir terminalde haritayı kaydedin:
-ros2 run nav2_map_server map_saver_cli -f ~/map
+Robotun hedef noktaları bir parametre dosyasından okunmakta ve gezinme işlemleri `nav2_simple_commander` kullanılarak gerçekleştirilmektedir.
 
-Bu komut sonucunda map.pgm ve map.yaml dosyaları oluşturulur. İki dosyayı da tb3_gezgin_py paketinin ana dizinine kopyalayın.
-2. Paketin Oluşturulması ve Bağımlılıklar
+## 🎯 Projenin Amaçları
 
-Paket ament_python altyapısı kullanılarak oluşturulur. Gerekli ROS 2 paketlerinin kurulu olduğundan emin olun:
-sudo apt update
-sudo apt install ros-humble-navigation2 ros-humble-nav2-bringup \
-ros-humble-turtlebot3 ros-humble-turtlebot3-simulations \
-ros-humble-slam-toolbox
+- SLAM kullanarak TurtleBot3 simülasyon ortamının haritasını oluşturmak.
+- Haritayı `map.pgm` ve `map.yaml` dosyaları olarak kaydetmek.
+- `tb3_gezgin_py` ROS 2 Python paketini oluşturmak.
+- `rclpy` ve `nav2_simple_commander` kütüphanelerini kullanmak.
+- Robotun beş farklı hedef noktaya sırasıyla gitmesini sağlamak.
+- Hedef noktaları parametre dosyasından okumak.
+- Her hedefe ulaşma sonucunu terminal ekranına yazdırmak.
 
-Çalışma alanının ana dizininde paketi oluşturmak için:
-cd ~/ros2_ws/src
-ros2 pkg create tb3_gezgin_py --build-type ament_python --dependencies rclpy
+## 🛠️ Kullanılan Teknolojiler
 
-nav2_simple_commander bağımlılığını da paketinizin package.xml dosyasında belirtin.
-3. Beş Hedef Noktanın Tanımlanması
+| Teknoloji | Açıklama |
+|---|---|
+| Ubuntu 22.04 | İşletim sistemi |
+| ROS 2 Humble | Robotik yazılım altyapısı |
+| Python | Programlama dili |
+| TurtleBot3 | Mobil robot simülasyonu |
+| SLAM | Haritalandırma |
+| Nav2 | Otonom navigasyon |
+| rclpy | ROS 2 Python kütüphanesi |
+| nav2_simple_commander | Robot navigasyon kontrolü |
+| YAML | Parametre yönetimi |
 
-Robotun gideceği beş hedef, Python koduna sabit olarak yazılmak yerine YAML parametre dosyasından okunur. config/noktalar.yaml dosyasında hedeflerin konum ve yönelim değerleri tanımlanır.
+## 📁 Proje Klasör Yapısı
 
-Örnek dosya biçimi:
-gezgin:
-  ros__parameters:
-    noktalar:
-      - [X1, Y1, YAW1]
-      - [X2, Y2, YAW2]
-      - [X3, Y3, YAW3]
-      - [X4, Y4, YAW4]
-      - [X5, Y5, YAW5]
+```text
+ros2_ws/
+└── src/
+    └── tb3_gezgin_py/
+        │
+        ├── tb3_gezgin_py/
+        │   ├── __init__.py
+        │   └── ...
+        │
+        ├── pictures/
+        │   ├── hareket.png
+        │   ├── hareket2.png
+        │   ├── robot.png
+        │   └── terminal.png
+        │
+        ├── map.pgm
+        ├── map.yaml
+        ├── package.xml
+        ├── setup.py
+        ├── setup.cfg
+        └── README.md
+```
 
-X, Y ve YAW alanlarını kendi haritanızdaki beş hedefin gerçek değerleriyle doldurun. YAW, robotun hedefte bakacağı yönü radyan cinsinden belirtir. Parametre dosyasındaki düğüm adı (gezgin), Python düğümünüzün adıyla aynı olmalıdır.
-4. Paketin Derlenmesi ve Çalıştırılması
+## 🗺️ 1. Haritanın Oluşturulması
 
-Çalışma alanının ana dizinine dönün ve paketi derleyin:
-cd ~/ros2_ws
-colcon build --packages-select tb3_gezgin_py
-source install/setup.bash
+İlk aşamada TurtleBot3 simülasyon ortamı başlatılarak SLAM yardımıyla ortamın haritası çıkarılmıştır.
 
-Simülasyon ve Nav2 çalışır durumdayken gezgin düğümünü parametre dosyasıyla başlatın:
-ros2 run tb3_gezgin_py <çalıştırılabilir_dosya_adı> --ros-args --params-file src/tb3_gezgin_py/config/noktalar.yaml
+Oluşturulan harita `map` adıyla kaydedilerek aşağıdaki dosyalar elde edilmiştir:
 
-<çalıştırılabilir_dosya_adı> alanına setup.py içerisindeki console_scripts bölümünde tanımlanan çalıştırılabilir adı yazın.
-5. Çalışma Mantığı
+- `map.pgm`
+- `map.yaml`
 
-    Düğüm, parametre dosyasından beş hedef noktanın koordinatlarını okur.
-    Hedef noktalar sırayla nav2_simple_commander aracılığıyla Nav2 sistemine gönderilir.
-    Robot mevcut hedefine ulaşana veya gezinme işlemi başarısız olana kadar sonuç takip edilir.
-    Her hedef için gezinme sonucu terminale yazdırılır.
-    Bir hedef tamamlandıktan sonra sıradaki hedefe geçilir.
+Harita dosyaları proje klasörüne eklenmiştir.
 
-Ekran Görüntüleri
-Robotun hareketi
+## 📦 2. ROS 2 Paketinin Oluşturulması
 
-İkinci hareket görüntüsü
+Harita oluşturma işleminin ardından `tb3_gezgin_py` isimli ROS 2 Python paketi hazırlanmıştır.
 
-TurtleBot3 robotu
+Paket içerisinde robotun hedef noktalar arasında otonom olarak hareket etmesini sağlayan gezinme uygulaması geliştirilmiştir.
 
-Terminal çıktısı
+## 📍 3. Beş Noktaya Gezinme
 
-Teslim İçeriği
+Robotun ziyaret edeceği beş farklı hedef nokta parametre dosyasında tanımlanmıştır.
 
-    tb3_gezgin_py ROS 2 Python paketi
-    map.pgm ve map.yaml harita dosyaları
-    Komutları ve çalışma adımlarını açıklayan README.md
-    RViz2 / robot hareketi ve terminal ekran görüntüleri
-    GitHub depo bağlantısı
+Uygulama çalıştırıldığında:
 
-Not
+1. Parametre dosyasındaki hedef noktalar okunur.
+2. İlk hedef noktası navigasyon sistemine gönderilir.
+3. Robot hedefe doğru hareket eder.
+4. Hedefe ulaşma sonucu kontrol edilir.
+5. Aynı işlem diğer dört hedef için sırasıyla tekrarlanır.
 
-Harita dosyaları, parametre dosyası ve ekran görüntüleri GitHub deposuna eklenmelidir. Projenin başka bir bilgisayarda çalıştırılabilmesi için gerekli ROS 2 ve TurtleBot3 bağımlılıkları da kurulmuş olmalıdır
+Bu sayede robot, belirlenen beş noktayı sırasıyla ziyaret eder.
+
+## 🖥️ 4. Proje Ekran Görüntüleri
+
+Projenin gerçekleştirilmesi sırasında alınan ekran görüntüleri `pictures/` klasöründe bulunmaktadır.
+
+### Robotun Harita Üzerindeki Hareketi
+
+<p align="center">
+  <img src="tb3_gezgin_py/pictures/hareket.png" width="85%" alt="Robotun harita üzerindeki hareketi">
+</p>
+
+### İkinci Hareket Görüntüsü
+
+<p align="center">
+  <img src="tb3_gezgin_py/pictures/hareket2.png" width="85%" alt="Robotun ikinci hareket görüntüsü">
+</p>
+
+### TurtleBot3 Robotu
+
+<p align="center">
+  <img src="tb3_gezgin_py/pictures/robot.png" width="45%" alt="TurtleBot3 robotu">
+</p>
+
+### Terminal Çıktısı
+
+<p align="center">
+  <img src="tb3_gezgin_py/pictures/terminal.png" width="85%" alt="Terminal çıktısı">
+</p>
+
+## ⭐ 5. Bonus Özelliği
+
+Ödevin bonus kısmı kapsamında robotun her hedef noktaya ulaşma sonucu terminal ekranına yazdırılmaktadır.
+
+Böylece beş farklı hedef için gezinme işleminin sonuçları takip edilebilmektedir.
+
+## 📤 Teslim İçeriği
+
+- `tb3_gezgin_py` ROS 2 paketi
+- `map.pgm` ve `map.yaml` harita dosyaları
+- Komutları içeren `README.md`
+- RViz2 ekran görüntüsü
+- GitHub depo bağlantısı
+
+---
+
+<div align="center">
+
+**ROS 2 Humble ile Otonom Robot Gezinmesi**
+
+</div>
