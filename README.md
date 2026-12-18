@@ -134,27 +134,27 @@ Projenin geliştirilmesi ve çalıştırılması sırasında alınan ekran gör�
 
 Robotun simülasyon ortamındaki görünümü:
 
-\<div align="center"> \<img src="pictures/robot.png" width="55%" alt="TurtleBot3 robot görünümü"> \</div>
+<div align="center"> <img src="pictures/robot.png" width="55%" alt="TurtleBot3 robot görünümü"> </div>
 
 ### 🗺️ Robotun Harita Üzerindeki Hareketi
 
 Robotun oluşturulan harita üzerinde hedef noktaya doğru gerçekleştirdiği navigasyon:
 
-\<div align="center"> \<img src="pictures/hareket.png" width="90%" alt="Robotun harita üzerindeki ilk hareketi"> \</div>
+<div align="center"> <img src="pictures/hareket.png" width="90%" alt="Robotun harita üzerindeki ilk hareketi"> </div>
 
 ### 📍 İkinci Hareket Görüntüsü
 
 Robotun harita üzerindeki gezinme sürecinden başka bir görüntü:
 
-\<div align="center"> \<img src="pictures/hareket2.png" width="90%" alt="Robotun harita üzerindeki ikinci hareketi"> \</div>
+<div align="center"> <img src="pictures/hareket2.png" width="90%" alt="Robotun harita üzerindeki ikinci hareketi"> </div>
 
 ### 💻 Terminal Çıktısı
 
 Navigasyon uygulamasının çalıştırılması ve hedef noktaların ulaşım sonuçlarına ait terminal görüntüsü:
 
-\<div align="center">
-\<img src="pictures/terminal.png" width="90%" alt="Beş hedef noktanın terminal çıktısı">
-\</div>
+<div align="center">
+<img src="pictures/terminal.png" width="90%" alt="Beş hedef noktanın terminal çıktısı">
+</div>
 
 ## ⭐ 5. Bonus Özelliği
 
