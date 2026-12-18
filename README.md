@@ -125,7 +125,7 @@ Projenin gerçekleştirilmesi sırasında alınan ekran görüntüleri `pictures
 ### Terminal Çıktısı
 
 <p align="center">
-  <img src="tb3_gezgin_py/pictures/terminal.png" width="85%" alt="Terminal çıktısı">
+  <img src="pictures/terminal.png" width="85%" alt="Terminal çıktısı">
 </p>
 
 ## ⭐ 5. Bonus Özelliği
